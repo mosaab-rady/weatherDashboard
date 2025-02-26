@@ -13,6 +13,6 @@ public class MappingProfiles : Profile
                .ForMember(dest => dest.City, opt => opt.MapFrom(src => src.Name))
                .ForMember(dest => dest.Tz_id, opt => opt.MapFrom(src => src.TimeZone))
                .ForMember(dest => dest.LocalTime, opt => opt.MapFrom(src => src.LocalTime));
-
+        CreateMap<AppUser, UserDto>();
     }
 }
