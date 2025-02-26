@@ -14,5 +14,6 @@ public class SignupDto
     [Required]
     public string Password { get; set; }
     [Required]
+    [Compare("Password", ErrorMessage = "Password and confirm password must be the same.")]
     public string ConfirmPassword { get; set; }
 }
