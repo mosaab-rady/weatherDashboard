@@ -16,6 +16,7 @@ public interface ILocationService
 
     Task EditLocationAsync(Guid id, Location location);
 
+    Task<Location> GetUserDefaultLocation(string userId);
 
-
+    Task MakeUserLocationsIsDefaultFalse(string userId);
 }

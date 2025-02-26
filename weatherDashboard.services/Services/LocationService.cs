@@ -70,6 +70,19 @@ public class LocationService(PostgresContext context) : ILocationService
         return locations;
     }
 
+
+
+    /// <summary>
+    /// Gets the defaultlocation for a specific user.
+    /// </summary>
+    /// <param name="userId">The ID of the user.</param>
+    /// <returns>A default location for the specified user.</returns>
+    public async Task<Location> GetUserDefaultLocation(string userId)
+    {
+        var location = await context.Locations.FirstOrDefaultAsync(l => l.UserId == userId && l.IsDefault);
+        return location;
+    }
+
     /// <summary>
     /// Gets locations for a specific user.
     /// </summary>
@@ -79,5 +92,10 @@ public class LocationService(PostgresContext context) : ILocationService
     {
         var locations = await context.Locations.Where(l => l.UserId == userId).ToListAsync();
         return locations;
+    }
+
+    public async Task MakeUserLocationsIsDefaultFalse(string userId)
+    {
+        await context.Locations.Where(l => l.UserId == userId).ExecuteUpdateAsync(set => set.SetProperty(l => l.IsDefault, false));
     }
 }
