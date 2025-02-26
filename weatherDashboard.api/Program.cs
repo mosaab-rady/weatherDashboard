@@ -1,3 +1,4 @@
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using weatherDashboard.api;
@@ -11,8 +12,6 @@ var builder = WebApplication.CreateBuilder(args);
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
-builder.Services.AddHttpClient<WeatherApiService>();
-builder.Services.AddScoped<ILocationService, LocationService>();
 
 builder.Services.AddControllers();
 
@@ -32,6 +31,8 @@ builder.Services.AddDbContext<PostgresContext>(options =>
     .EnableSensitiveDataLogging();
 });
 
+
+
 builder.Services.AddIdentity<AppUser, IdentityRole>(options =>
 {
     options.Password.RequireUppercase = false;
@@ -41,7 +42,25 @@ builder.Services.AddIdentity<AppUser, IdentityRole>(options =>
 .AddEntityFrameworkStores<PostgresContext>()
 .AddDefaultTokenProviders();
 
+
+builder.Services.AddHttpClient<WeatherApiService>();
+builder.Services.AddScoped<ILocationService, LocationService>();
 builder.Services.AddAutoMapper(typeof(MappingProfiles));
+
+
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.Cookie.HttpOnly = false;
+    options.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+    options.Cookie.SameSite = SameSiteMode.None;
+
+    options.Events.OnRedirectToLogin = context =>
+    {
+        context.Response.Redirect("/api/account/notloggedin");
+        return Task.CompletedTask;
+    };
+});
+
 
 var app = builder.Build();
 
