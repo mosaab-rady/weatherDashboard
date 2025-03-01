@@ -48,4 +48,31 @@ export class LocationService {
       { withCredentials: true }
     );
   }
+
+  // 6) get user current location
+  GetCurrentLocation(): Promise<LocationModel> {
+    return new Promise((resolve, reject) => {
+      if (!navigator.geolocation) {
+        reject(new Error('Geolocation is not supported by this browser.'));
+      } else {
+        navigator.geolocation.getCurrentPosition(
+          (position) => {
+            resolve({
+              country: '',
+              id: '',
+              isDefault: false,
+              localtime: '',
+              name: '',
+              region: '',
+              tz_id: '',
+              userId: '',
+              lat: position.coords.latitude,
+              lon: position.coords.longitude,
+            });
+          },
+          (error) => reject(error)
+        );
+      }
+    });
+  }
 }
