@@ -47,6 +47,13 @@ public class LocationController(ILocationService locationService, IMapper mapper
             UserId = createLocation.UserId
         };
 
+
+        // make user location isDefault false
+        if (location.IsDefault)
+        {
+            await locationService.MakeUserLocationsIsDefaultFalse(location.UserId);
+        }
+
         await locationService.CreateLocationAsync(location);
         // 2) return ok
         return Ok(new { detail = "Created Location successfully" });
