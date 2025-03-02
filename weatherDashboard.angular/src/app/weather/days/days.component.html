@@ -1,0 +1,22 @@
+<div>
+  <h3>7 Days</h3>
+  <div>
+    <div *ngFor="let d of forcast">
+      <!-- temp -->
+      <div>
+        <img src="{{ d.day.condition.icon }}" alt="" />
+        <h5>{{ d.day.avgtemp_c }} &deg;C</h5>
+      </div>
+
+      <!-- max nad min temp -->
+      <div>
+        <h5>{{ d.day.maxtemp_c }} &deg;/{{ d.day.mintemp_c }}&deg;</h5>
+      </div>
+
+      <!-- date -->
+      <div>
+        <h5>{{ d.date }}</h5>
+      </div>
+    </div>
+  </div>
+</div>
