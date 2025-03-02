@@ -1,1 +1,15 @@
-<p>weather-page works!</p>
+<div>
+  <app-temp
+    [currentWeather]="weather.current"
+    [location]="weather.location"
+  ></app-temp>
+
+  <app-weatherdetail
+    [astro]="weather.forecast.forecastday[0].astro"
+    [currentWeather]="weather.current"
+  ></app-weatherdetail>
+
+  <app-days [forcast]="weather.forecast.forecastday"></app-days>
+
+  <app-hours [hourData]="weather.forecast.forecastday[0].hour"></app-hours>
+</div>
