@@ -8,13 +8,17 @@ import { Router } from '@angular/router';
 export class CurrentlocationService {
   constructor(private router: Router) {}
 
-  private _CurrentLocation: LocationModel | null = null;
-  public get CurrentLocation(): LocationModel | null {
+  private _CurrentLocation!: LocationModel;
+  public get CurrentLocation(): LocationModel {
     return this._CurrentLocation;
   }
 
+  public set CurrentLocation(location: LocationModel) {
+    this._CurrentLocation = location;
+  }
+
   ChangeCurrentLocation(newLocation: LocationModel) {
-    this._CurrentLocation = newLocation;
-    this.router.navigate(['weather']);
+    this.CurrentLocation = newLocation;
+    this.router.navigate(['/weather']);
   }
 }
