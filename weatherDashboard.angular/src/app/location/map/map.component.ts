@@ -65,8 +65,7 @@ export class MapComponent implements AfterViewInit {
       this.changeCurrentLocation(e.latlng.lat, e.latlng.lng);
     });
 
-    this.map.setView([30.0444, 31.2357], 10);
-    L.marker([30.0444, 31.2357]).addTo(this.map);
+    this.map.setView([30.0444, 31.2357], 5);
   }
 
   private changeCurrentLocation(lat: number, lon: number) {
