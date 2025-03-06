@@ -11,6 +11,15 @@ import { EditLocationModel } from '../models/EditLocation';
 })
 export class LocationService {
   private api = environment.apiUrl + '/api/location';
+
+  private _UserLocations: LocationModel[] = [];
+  public get UserLocations(): LocationModel[] {
+    return this._UserLocations;
+  }
+  public set UserLocations(v: LocationModel[]) {
+    this._UserLocations = v;
+  }
+
   constructor(private http: HttpClient) {}
 
   // 1) get user locations
