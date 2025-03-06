@@ -41,7 +41,7 @@ public class AccountController(UserManager<AppUser> userManager, SignInManager<A
 
     // 2) sign up
     [HttpPost("signup")]
-    public async Task<IActionResult> Signup(SignupDto signupDto)
+    public async Task<ActionResult<UserDto>> Signup(SignupDto signupDto)
     {
         // 1) create user
         var user = new AppUser
@@ -60,12 +60,11 @@ public class AccountController(UserManager<AppUser> userManager, SignInManager<A
             return BadRequest(result.Errors);
         }
 
+        // sign user in
+        await signInManager.SignInAsync(user, false);
+
         // 3) return ok
-        return Ok(new
-        {
-            statusCode = StatusCodes.Status200OK,
-            detail = "thank you for signing up."
-        });
+        return mapper.Map<UserDto>(user);
     }
 
     // 3) log out
@@ -85,5 +84,35 @@ public class AccountController(UserManager<AppUser> userManager, SignInManager<A
         return Problem(
             detail: "You are not logged in please log in first to get access.",
             statusCode: StatusCodes.Status401Unauthorized);
+    }
+
+
+    [HttpGet("isEmailUsed")]
+    public async Task<bool> IsEmailUsed(string email)
+    {
+        var user = await userManager.FindByEmailAsync(email);
+
+        if (user is null)
+        {
+            return false;
+        }
+        else
+        {
+            return true;
+        }
+    }
+
+
+
+    [HttpGet("isAuthenticted")]
+    public async Task<ActionResult<UserDto>> IsAuthenticated()
+    {
+        if (User.Identity.IsAuthenticated)
+        {
+            AppUser user = await userManager.FindByEmailAsync(User.Identity.Name);
+            UserDto userDto = mapper.Map<UserDto>(user);
+            return userDto;
+        }
+        return Unauthorized();
     }
 }
