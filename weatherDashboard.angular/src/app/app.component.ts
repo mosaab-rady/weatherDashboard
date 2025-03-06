@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { NavbarComponent } from './navbar/navbar.component';
 import { AccountService } from './services/account.service';
+import { LocationService } from './services/location.service';
 
 @Component({
   selector: 'app-root',
@@ -13,9 +14,19 @@ export class AppComponent implements OnInit {
   /**
    *
    */
-  constructor(private accountService: AccountService) {}
+  constructor(
+    private accountService: AccountService,
+    private locationService: LocationService
+  ) {}
   ngOnInit(): void {
     this.accountService.IsLoggedIn();
+    this.accountService.User.subscribe((u) => {
+      if (u !== null) {
+        this.locationService.GetUserLocations(u.id).subscribe((locations) => {
+          this.locationService.UserLocations = locations;
+        });
+      }
+    });
   }
-  title = 'weatherDashboard.angular';
+  // title = 'weatherDashboard.angular';
 }
