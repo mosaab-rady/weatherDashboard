@@ -1,1 +1,8 @@
-<p>recentlocation-page works!</p>
+<div>
+  <div *ngFor="let l of locations">
+    <app-location
+      [location]="l"
+      (locationDeleted)="locationDeleted($event)"
+    ></app-location>
+  </div>
+</div>
