@@ -6,6 +6,7 @@ import { TempComponent } from '../temp/temp.component';
 import { WeatherdetailComponent } from '../weatherdetail/weatherdetail.component';
 import { DaysComponent } from '../days/days.component';
 import { HoursComponent } from '../hours/hours.component';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-weather-page',
@@ -14,6 +15,7 @@ import { HoursComponent } from '../hours/hours.component';
     WeatherdetailComponent,
     DaysComponent,
     HoursComponent,
+    RouterModule,
   ],
   templateUrl: './weather-page.component.html',
   styleUrl: './weather-page.component.css',
@@ -40,7 +42,7 @@ export class WeatherPageComponent implements OnInit {
         .subscribe({
           next: (w) => (this.weather = w),
           complete: () => {
-            console.log(this.weather);
+            // console.log(this.weather);
           },
         });
     }
