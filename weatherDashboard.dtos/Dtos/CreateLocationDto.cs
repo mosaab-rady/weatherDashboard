@@ -19,4 +19,7 @@ public class CreateLocationDto
     [Required]
     public double Lon { get; set; }
 
+    [Required]
+    public string Tz_id { get; set; }
+
 }
