@@ -103,7 +103,7 @@ export class SignupComponent {
         this.router.navigate(['']);
       },
       error: (err) => {
-        console.log(err);
+        // console.log(err);
 
         this.SignupForm.setErrors({
           0: err.error.errors || 'somthing went wrong try again later',
