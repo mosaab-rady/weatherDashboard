@@ -13,7 +13,7 @@ export class CurrentlocationService {
     return this._CurrentLocation;
   }
 
-  public set CurrentLocation(location: LocationModel) {
+  private set CurrentLocation(location: LocationModel) {
     this._CurrentLocation = location;
   }
 
