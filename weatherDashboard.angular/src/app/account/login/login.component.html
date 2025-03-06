@@ -1,0 +1,58 @@
+<div>
+  <form [formGroup]="LoginForm" (ngSubmit)="OnSubmit()" #form="ngForm">
+    <!-- for error -->
+    <div *ngIf="!LoginForm.valid">
+      {{LoginForm.errors?.[0]}}
+    </div>
+
+    <!-- Email Input -->
+    <div>
+      <input
+        type="email"
+        placeholder="Email"
+        formControlName="Email"
+        required
+      />
+    </div>
+    <!-- Validations -->
+    <li
+      *ngIf="form['submitted'] && LoginForm.controls['Email'].errors?.['required']"
+    >
+      Email Is Required
+    </li>
+    <li
+      *ngIf="form['submitted'] && LoginForm.controls['Email'].errors?.['email']"
+    >
+      Not Valid Email Format
+    </li>
+    <!-- End Of Validations -->
+
+    <!-- Password Input -->
+    <div>
+      <input
+        type="password"
+        placeholder="Password"
+        formControlName="Password"
+        required
+      />
+    </div>
+    <!-- Validations -->
+    <li
+      *ngIf="form['submitted'] && LoginForm.controls['Password'].errors?.['required']"
+    >
+      Password Is Required
+    </li>
+    <!-- End Of Validations -->
+
+    <!-- submit -->
+    <input type="submit" />
+
+    <!-- End Of Submit -->
+  </form>
+  <div>
+    <p>
+      Not a member?
+      <a routerLink="/signup">signup</a>
+    </p>
+  </div>
+</div>
