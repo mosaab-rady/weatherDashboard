@@ -44,7 +44,8 @@ public class LocationController(ILocationService locationService, IMapper mapper
             Country = createLocation.Country,
             Lon = createLocation.Lon,
             Lat = createLocation.Lat,
-            UserId = createLocation.UserId
+            UserId = createLocation.UserId,
+            TimeZone = createLocation.Tz_id
         };
 
         // handle the unique constraint of city name and userId
