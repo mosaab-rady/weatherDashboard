@@ -19,4 +19,6 @@ public interface ILocationService
     Task<Location> GetUserDefaultLocation(string userId);
 
     Task MakeUserLocationsIsDefaultFalse(string userId);
+
+    Task<bool> CheckIfUserHasLocationWithThatName(string userId, string name);
 }

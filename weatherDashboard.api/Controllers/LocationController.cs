@@ -47,8 +47,15 @@ public class LocationController(ILocationService locationService, IMapper mapper
             UserId = createLocation.UserId
         };
 
+        // handle the unique constraint of city name and userId
+        bool existing = await locationService.CheckIfUserHasLocationWithThatName(location.UserId, location.Name);
+        if (existing)
+        {
+            return BadRequest(new { detail = "Location with that name already exists" });
+        }
 
-        // make user location isDefault false
+
+        // make user location isDefault property false
         if (location.IsDefault)
         {
             await locationService.MakeUserLocationsIsDefaultFalse(location.UserId);

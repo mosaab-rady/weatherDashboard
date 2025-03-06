@@ -9,6 +9,15 @@ namespace weatherDashboard.services;
 /// </summary>
 public class LocationService(PostgresContext context) : ILocationService
 {
+
+
+    public async Task<bool> CheckIfUserHasLocationWithThatName(string userId, string name)
+    {
+        bool existing = await context.Locations.AnyAsync(l => l.UserId == userId && l.Name == name);
+
+        return existing;
+    }
+
     /// <summary>
     /// Creates a new location.
     /// </summary>

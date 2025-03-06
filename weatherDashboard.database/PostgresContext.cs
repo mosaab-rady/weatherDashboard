@@ -31,6 +31,8 @@ public class PostgresContext : IdentityDbContext<AppUser>
 
 
                     entity.HasIndex(e => e.UserId);
+
+                    entity.HasIndex(l => new { l.Name, l.UserId }).IsUnique();
                 });
 
 

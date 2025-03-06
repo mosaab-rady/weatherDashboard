@@ -325,13 +325,12 @@ namespace weatherDashboard.database.Migrations
                     b.HasKey("Id")
                         .HasName("pk_locations");
 
-                    b.HasIndex("IsDefault")
-                        .IsUnique()
-                        .HasDatabaseName("ix_locations_is_default")
-                        .HasFilter("is_default = true");
-
                     b.HasIndex("UserId")
                         .HasDatabaseName("ix_locations_user_id");
+
+                    b.HasIndex("Name", "UserId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_locations_name_user_id");
 
                     b.ToTable("locations", (string)null);
                 });
