@@ -4,6 +4,7 @@ export interface CreateLocationModel {
   city: string;
   region: string;
   country: string;
-  lat: string;
-  lon: string;
+  lat: number;
+  lon: number;
+  tz_id: string;
 }
