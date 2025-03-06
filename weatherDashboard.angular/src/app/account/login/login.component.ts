@@ -73,14 +73,34 @@ export class LoginComponent {
   }
 
   changeCurrentLocationToUserDefaultLocation(userId: string) {
-    this.locationService.DefaultLocation(userId).subscribe({
-      next: (l: LocationModel) => {
-        this.currentLocationService.ChangeCurrentLocation(l);
-        this.router.navigate(['/weather']);
+    this.locationService.GetUserLocations(userId).subscribe({
+      next: (l) => {
+        this.locationService.UserLocations = l;
       },
-      error: (e) => {
-        this.router.navigate(['']);
+      error: () => {},
+      complete: () => {
+        let defaultUserLocation = this.locationService.UserLocations.find(
+          (l) => l.isDefault
+        );
+
+        if (defaultUserLocation) {
+          this.currentLocationService.ChangeCurrentLocation(
+            defaultUserLocation
+          );
+        } else {
+          this.router.navigate(['recent']);
+        }
       },
     });
+
+    // this.locationService.DefaultLocation(userId).subscribe({
+    //   next: (l: LocationModel) => {
+    //     this.currentLocationService.ChangeCurrentLocation(l);
+    //     this.router.navigate(['weather']);
+    //   },
+    //   error: (e) => {
+    //     this.router.navigate(['recent']);
+    //   },
+    // });
   }
 }
