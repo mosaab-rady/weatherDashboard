@@ -15,6 +15,20 @@ builder.Services.AddOpenApi();
 
 builder.Services.AddControllers();
 
+
+// add cors 
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("Allow", poloicy =>
+    {
+        poloicy
+        .WithOrigins(builder.Configuration["Frontend:url"])
+        .AllowAnyMethod()
+        .AllowAnyHeader()
+        .AllowCredentials();
+    });
+});
+
 /// <summary>
 /// Required NuGet packages:
 /// 1) Microsoft.EntityFrameworkCore.Design
@@ -71,6 +85,9 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+// enable cors
+app.UseCors("Allow");
 
 app.MapControllers();
 app.Run();
