@@ -1,0 +1,23 @@
+<div>
+  <!-- options -->
+  <div>
+    <button>
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <button (click)="DeleteLocation()">Delete</button>
+    <button [disabled]="location.isDefault" (click)="MakeDefault()">
+      Default
+    </button>
+  </div>
+  <!-- options -->
+  <!-- location detail -->
+  <div (click)="GetWeatherForLocation()">
+    <h2>{{ location.name }}</h2>
+    <h3>{{ location.country }}</h3>
+    <h3>{{ location.lat }},{{ location.lon }}</h3>
+    <h3>{{ location.tz_id }}</h3>
+  </div>
+  <!--  -->
+</div>
