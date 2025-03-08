@@ -1,14 +1,18 @@
-<nav>
+<nav class="nav gradient">
   <!-- logo -->
-  <div>
+  <div class="nav-logo">
     <a routerLink="/weather">
       <img src="weather/favicon-32x32.png" alt="" />
     </a>
   </div>
   <!--  -->
   <!-- routes -->
-  <div>
-    <a routerLink="/weather">
+  <div class="nav-routes">
+    <a
+      class="nav-routes-link"
+      routerLinkActive="nav-routes-link_active"
+      routerLink="/weather"
+    >
       <svg
         width="24px"
         height="24px"
@@ -16,7 +20,7 @@
         version="1.1"
         xmlns="http://www.w3.org/2000/svg"
         xmlns:xlink="http://www.w3.org/1999/xlink"
-        fill="#000000"
+        fill="#fff"
       >
         <g id="SVGRepo_bgCarrier" stroke-width="0"></g>
         <g
@@ -38,7 +42,7 @@
             <g
               id="Dribbble-Light-Preview"
               transform="translate(-139.000000, -200.000000)"
-              fill="#000000"
+              fill="#fff"
             >
               <g id="icons" transform="translate(56.000000, 160.000000)">
                 <path
@@ -51,7 +55,11 @@
         </g>
       </svg>
     </a>
-    <a routerLink="/recent">
+    <a
+      class="nav-routes-link"
+      routerLinkActive="nav-routes-link_active"
+      routerLink="/recent"
+    >
       <svg
         class="w-6 h-6 text-gray-800 dark:text-white"
         aria-hidden="true"
@@ -80,8 +88,8 @@
   </div>
   <!--  -->
   <!-- account -->
-  <div>
-    <button (click)="logout()">
+  <div class="nav-account">
+    <button class="nav-account-link" *ngIf="name" (click)="logout()">
       <svg
         class="w-6 h-6 text-gray-800 dark:text-white"
         aria-hidden="true"
@@ -100,8 +108,8 @@
         />
       </svg>
     </button>
-    <a *ngIf="!name" routerLink="/login"> login </a>
-    <p *ngIf="name">{{ name }}</p>
+    <a class="nav-account-link" *ngIf="!name" routerLink="/login"> login </a>
+    <p class="nav-account-link" *ngIf="name">{{ name }}</p>
   </div>
   <!--  -->
 </nav>

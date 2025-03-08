@@ -1,0 +1,90 @@
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0rem 1rem;
+  position: sticky;
+  top: 2rem;
+  z-index: 100000;
+  gap: 2rem;
+}
+
+.nav-routes {
+  display: flex;
+  align-items: center;
+}
+
+.nav-routes-link {
+  color: #fff;
+  padding: 0.5rem;
+  border: 2px rgba(0, 0, 0, 0);
+}
+
+.nav-routes-link_active {
+  border-bottom: 2px solid #fff;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0) 0%,
+
+    rgba(255, 255, 255, 0.2) 100%
+  );
+}
+
+.nav-routes-link svg {
+  width: 24px;
+  height: 24px;
+}
+
+.nav-account {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.nav-account button {
+  background: none;
+  padding: 0;
+  border: none;
+  cursor: pointer;
+}
+.nav-account-link {
+  text-decoration: none;
+  text-transform: capitalize;
+}
+
+@media screen and (min-width: 768px) {
+  .nav {
+    position: fixed;
+    width: fit-content;
+    flex-direction: column;
+    top: 2rem;
+    left: 2rem;
+    bottom: 2rem;
+    padding: 2rem 0;
+  }
+
+  .nav-routes {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: auto;
+  }
+
+  .nav-routes-link {
+    padding: 0.5rem 1rem;
+    border-left: 2px solid transparent;
+  }
+
+  .nav-routes-link_active {
+    border-left: 2px solid #fff;
+    border-bottom: none;
+    background: linear-gradient(
+      235deg,
+      rgba(255, 255, 255, 0.001) 0%,
+      rgba(255, 255, 255, 0.2) 100%
+    );
+  }
+
+  .nav-account {
+    flex-direction: column;
+    gap: 1rem;
+  }
+}
