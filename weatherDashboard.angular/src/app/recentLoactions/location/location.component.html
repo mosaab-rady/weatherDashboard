@@ -1,11 +1,14 @@
-<div>
+<div class="location_container">
   <!-- options -->
-  <div>
-    <button>
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
+  <!-- Toggle Button -->
+  <div class="menu-btn" (click)="toggleOptions()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <!-- Options (Initially Hidden) -->
+  <div class="options" [class.show]="showButtons">
     <button (click)="DeleteLocation()">Delete</button>
     <button [disabled]="location.isDefault" (click)="MakeDefault()">
       Default
@@ -13,11 +16,15 @@
   </div>
   <!-- options -->
   <!-- location detail -->
-  <div (click)="GetWeatherForLocation()">
+  <div class="location" (click)="GetWeatherForLocation()">
     <h2>{{ location.name }}</h2>
     <h3>{{ location.country }}</h3>
     <h3>{{ location.lat }},{{ location.lon }}</h3>
     <h3>{{ location.tz_id }}</h3>
   </div>
   <!--  -->
+
+  <div *ngIf="location.isDefault" class="default-location">
+    <p>Default Location</p>
+  </div>
 </div>

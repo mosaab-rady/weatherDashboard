@@ -1,0 +1,12 @@
+.recent_page {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+@media screen and (min-width: 768px) {
+  .recent_page {
+    margin-top: 0;
+  }
+}

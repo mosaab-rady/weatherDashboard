@@ -8,6 +8,8 @@ import {
   map,
   Observable,
   of,
+  take,
+  tap,
 } from 'rxjs';
 import { HttpClient } from '@angular/common/http';
 import { environment } from '../../environments/environment.development';
@@ -80,21 +82,17 @@ export class AccountService {
   }
 
   // 5) check if user is logedin
-  IsLoggedIn() {
-    var currentUser: UserModel | null = null;
-    this.User.subscribe((u) => (currentUser = u));
-
-    if (currentUser === null) {
-      this.http
-        .get<UserModel>(`${this.api}/isAuthenticted`, {
-          withCredentials: true,
+  IsLoggedIn(): Observable<UserModel | null> {
+    return this.http
+      .get<UserModel>(`${this.api}/isAuthenticted`, { withCredentials: true })
+      .pipe(
+        tap((user) => {
+          this._User.next(user); // Set the user
+        }),
+        catchError(() => {
+          this._User.next(null); // Clear user on error
+          return of(null);
         })
-        .subscribe({
-          next: (e) => {
-            this.User = e;
-          },
-          error: () => {},
-        });
-    }
+      );
   }
 }

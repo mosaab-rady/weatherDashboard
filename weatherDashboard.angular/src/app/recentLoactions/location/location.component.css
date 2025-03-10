@@ -1,0 +1,161 @@
+/* .location_container {
+  border: 1px solid #fff;
+  height: 100%;
+} */
+/* Location Container */
+.location_container {
+  /* width: 100%; */
+  /* max-width: 400px; */
+  /* margin: 20px auto; */
+  height: 100%;
+  padding: 1rem;
+  background: linear-gradient(135deg, #1d2841, #1e293b, #334155);
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  transition: transform 0.3s ease-in-out;
+  position: relative;
+}
+
+/* Location Card */
+.location {
+  /* padding: 15px; */
+  border-radius: 10px;
+  cursor: pointer;
+  /* background: rgba(255, 255, 255, 0.1); */
+  transition: all 0.3s ease-in-out;
+}
+
+.location_container:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.03);
+}
+
+/* Location Name */
+.location h2 {
+  font-size: 20px;
+  margin: 5px 0;
+  color: #feb47b;
+}
+
+/* Location Details */
+.location h3 {
+  font-size: 14px;
+  margin: 1rem 0;
+  font-weight: normal;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/*  */
+/* Menu Button (Three Spans) */
+.menu-btn {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  margin-left: auto;
+  /* position: absolute; */
+  /* top: 1rem;
+  right: 0.5rem; */
+  /* margin: 10px auto; */
+  /* border: 1px solid #fff; */
+}
+
+.menu-btn span {
+  width: 5px;
+  height: 5px;
+
+  background: white;
+  border-radius: 50%;
+  transition: 0.3s;
+}
+
+/* Options Container (Hidden by Default) */
+.options {
+  display: none;
+  position: absolute;
+  top: 2rem;
+  right: 1rem;
+  background: rgba(0, 0, 0, 0.7);
+  padding: 10px;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 0.3s, transform 0.3s;
+}
+
+/* Show Options when .show is added */
+.options.show {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Option Buttons */
+.options button {
+  display: block;
+  width: 100%;
+  padding: 8px;
+  margin: 5px 0;
+  border: none;
+  border-radius: 5px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+/* Button Hover Effect */
+.options button:hover {
+  opacity: 0.8;
+}
+
+/* Delete Button */
+.options button:nth-child(1) {
+  background: #ff4d4d;
+  color: white;
+}
+
+/* Default Button */
+.options button:nth-child(2) {
+  background: #4caf50;
+  color: white;
+}
+
+/* Disabled Button */
+.options button:disabled {
+  background: gray;
+  cursor: not-allowed;
+}
+
+/* Default Location Container */
+.default-location {
+  border: 2px solid #4caf50;
+  color: #2e7d32;
+  padding: 10px 15px;
+  border-radius: 8px;
+  font-size: 12px;
+  /* font-weight: bold; */
+  text-align: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  /* max-width: 250px; */
+  margin: 10px auto;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+/* Fade-in Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

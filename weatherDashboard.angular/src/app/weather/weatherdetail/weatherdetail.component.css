@@ -1,0 +1,38 @@
+.detail {
+  padding: 1rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  height: 100%;
+  width: 100%;
+}
+.detail-cl {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.detail-astro {
+  display: flex;
+  /* flex-wrap: wrap; */
+  flex-direction: row;
+  gap: 1rem;
+  justify-content: space-around;
+}
+
+.detail-cl > div {
+  background-color: rgba(0, 0, 0, 0.205);
+  flex: 1;
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.detail-cl svg {
+  margin: 0.5rem 0;
+}
+
+.detail-cl_div {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+}

@@ -1,20 +1,23 @@
-<div>
-  <!-- serach -->
-  <div>
-    <a routerLink="">search</a>
-  </div>
-  <!--  -->
+<div class="weather">
   <app-temp
+    class="weather_com"
     [currentWeather]="weather.current"
     [location]="weather.location"
   ></app-temp>
 
   <app-weatherdetail
+    class="weather_com"
     [astro]="weather.forecast.forecastday[0].astro"
     [currentWeather]="weather.current"
   ></app-weatherdetail>
 
-  <app-days [forcast]="weather.forecast.forecastday"></app-days>
+  <app-days
+    class="weather_com"
+    [forcast]="weather.forecast.forecastday"
+  ></app-days>
 
-  <app-hours [hourData]="weather.forecast.forecastday[0].hour"></app-hours>
+  <app-hours
+    class="weather_com"
+    [hourData]="weather.forecast.forecastday[0].hour"
+  ></app-hours>
 </div>

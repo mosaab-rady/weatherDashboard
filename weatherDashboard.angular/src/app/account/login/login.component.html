@@ -1,13 +1,14 @@
-<div>
+<div class="form">
   <form [formGroup]="LoginForm" (ngSubmit)="OnSubmit()" #form="ngForm">
     <!-- for error -->
-    <div *ngIf="!LoginForm.valid">
+    <div class="form-error" *ngIf="!LoginForm.valid">
       {{LoginForm.errors?.[0]}}
     </div>
 
     <!-- Email Input -->
-    <div>
+    <div class="form-group">
       <input
+        class="form-control"
         type="email"
         placeholder="Email"
         formControlName="Email"
@@ -16,11 +17,13 @@
     </div>
     <!-- Validations -->
     <li
+      class="form-error"
       *ngIf="form['submitted'] && LoginForm.controls['Email'].errors?.['required']"
     >
       Email Is Required
     </li>
     <li
+      class="form-error"
       *ngIf="form['submitted'] && LoginForm.controls['Email'].errors?.['email']"
     >
       Not Valid Email Format
@@ -28,8 +31,9 @@
     <!-- End Of Validations -->
 
     <!-- Password Input -->
-    <div>
+    <div class="form-group">
       <input
+        class="form-control"
         type="password"
         placeholder="Password"
         formControlName="Password"
@@ -38,6 +42,7 @@
     </div>
     <!-- Validations -->
     <li
+      class="form-error"
       *ngIf="form['submitted'] && LoginForm.controls['Password'].errors?.['required']"
     >
       Password Is Required
@@ -45,12 +50,12 @@
     <!-- End Of Validations -->
 
     <!-- submit -->
-    <input type="submit" />
+    <input class="form-submit" type="submit" value="Log In" />
 
     <!-- End Of Submit -->
   </form>
   <div>
-    <p>
+    <p class="signup_link">
       Not a member?
       <a routerLink="/signup">signup</a>
     </p>

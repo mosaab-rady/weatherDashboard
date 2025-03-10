@@ -42,7 +42,7 @@ export class WeatherPageComponent implements OnInit {
     const location = this.currentLocationService.CurrentLocation;
     if (location) {
       this.weatherService
-        .GetWeather(`${location!.lat},${location!.lon}`, 7)
+        .GetWeather(`${location!.lat},${location!.lon}`, 3)
         .subscribe({
           next: (w) => (this.weather = w),
           error: () => {},

@@ -1,13 +1,14 @@
-<div>
+<div class="form">
   <form [formGroup]="SignupForm" (ngSubmit)="onSubmit()" #form="ngForm">
     <!-- for error -->
-    <div *ngIf="!SignupForm.valid">
+    <div class="form-error" *ngIf="!SignupForm.valid">
       {{SignupForm.errors?.[0]}}
     </div>
 
     <!-- First name Input -->
-    <div>
+    <div class="form-group">
       <input
+        class="form-control"
         type="string"
         placeholder="First Name"
         formControlName="FirstName"
@@ -16,6 +17,7 @@
     </div>
     <!-- Validations -->
     <li
+      class="form-error"
       *ngIf="form['submitted'] && SignupForm.controls['FirstName'].errors?.['required']"
     >
       First name Is Required
@@ -23,8 +25,9 @@
     <!-- End Of Validations -->
 
     <!-- Last name Input -->
-    <div>
+    <div class="form-group">
       <input
+        class="form-control"
         type="string"
         placeholder="Last Name"
         formControlName="LastName"
@@ -33,6 +36,7 @@
     </div>
     <!-- Validations -->
     <li
+      class="form-error"
       *ngIf="form['submitted'] && SignupForm.controls['LastName'].errors?.['required']"
     >
       Last name Is Required
@@ -40,8 +44,9 @@
     <!-- End Of Validations -->
 
     <!-- Email Input -->
-    <div>
+    <div class="form-group">
       <input
+        class="form-control"
         type="email"
         placeholder="Email"
         formControlName="Email"
@@ -50,23 +55,29 @@
     </div>
     <!-- Validations -->
     <li
+      class="form-error"
       *ngIf="form['submitted'] && SignupForm.controls['Email'].errors?.['required']"
     >
       Email Is Required
     </li>
     <li
+      class="form-error"
       *ngIf="form['submitted'] && SignupForm.controls['Email'].errors?.['email']"
     >
       Not Valid Email Format
     </li>
-    <li *ngIf="SignupForm.get('Email')?.hasError('emailUsed')">
+    <li
+      class="form-error"
+      *ngIf="SignupForm.get('Email')?.hasError('emailUsed')"
+    >
       The Email Is Already Taken Please Use Another Email
     </li>
     <!-- End Of Validations -->
 
     <!-- Password Input -->
-    <div>
+    <div class="form-group">
       <input
+        class="form-control"
         type="password"
         placeholder="Password"
         formControlName="Password"
@@ -75,6 +86,7 @@
     </div>
     <!-- Validations -->
     <li
+      class="form-error"
       *ngIf="form['submitted'] && SignupForm.controls['Password'].errors?.['required']"
     >
       Password Is Required
@@ -83,15 +95,16 @@
       *ngIf="
         form['submitted'] && SignupForm.get('Password')?.hasError('minlength')
       "
-      class="text-danger"
+      class="form-error"
     >
       Password Length Should Be Bigger Than 6
     </li>
     <!-- End Of Validations -->
 
     <!-- Password Input -->
-    <div>
+    <div class="form-group">
       <input
+        class="form-control"
         type="password"
         placeholder="Confirm Password"
         formControlName="ConfirmPassword"
@@ -100,17 +113,18 @@
     </div>
     <!-- Validations -->
     <li
+      class="form-error"
       *ngIf="form['submitted'] && SignupForm.controls['ConfirmPassword'].errors?.['required']"
     >
       Confirm Password Is Required
     </li>
-    <li *ngIf="passwordMatchError && form['submitted']" class="text-danger">
+    <li class="form-error" *ngIf="passwordMatchError && form['submitted']">
       Password And Confirm Password Does Not Match
     </li>
     <!-- End Of Validations -->
 
     <!-- submit -->
-    <input type="submit" />
+    <input class="form-submit" type="submit" value="Sign Up" />
 
     <!-- End Of Submit -->
   </form>

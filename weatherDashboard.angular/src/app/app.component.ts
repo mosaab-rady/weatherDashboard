@@ -19,7 +19,7 @@ export class AppComponent implements OnInit {
     private locationService: LocationService
   ) {}
   ngOnInit(): void {
-    this.accountService.IsLoggedIn();
+    this.accountService.IsLoggedIn().subscribe();
     this.accountService.User.subscribe((u) => {
       if (u !== null) {
         this.locationService.GetUserLocations(u.id).subscribe((locations) => {

@@ -1,12 +1,14 @@
-<div>
-  <div>
-    <button (click)="chooseCurrentLocation()">Choose Current Location</button>
+<div class="search">
+  <div class="search-location_btn">
+    <button class="btn" (click)="chooseCurrentLocation()">
+      Choose Current Location
+    </button>
 
     <div *ngIf="chooseCurrentLocationBtn">
       <app-current-location></app-current-location>
     </div>
   </div>
-  <div>
+  <div class="search-map_container">
     <app-map></app-map>
   </div>
 </div>

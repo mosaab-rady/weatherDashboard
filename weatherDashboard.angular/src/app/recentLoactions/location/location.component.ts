@@ -2,16 +2,23 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { LocationModel } from '../../models/LocationModel';
 import { LocationService } from '../../services/location.service';
 import { CurrentlocationService } from '../../services/currentlocation.service';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-location',
-  imports: [],
+  imports: [CommonModule],
   templateUrl: './location.component.html',
   styleUrl: './location.component.css',
 })
 export class LocationComponent {
   @Input() location!: LocationModel;
   @Output() locationDeleted = new EventEmitter<string>();
+
+  showButtons = false;
+
+  toggleOptions() {
+    this.showButtons = !this.showButtons;
+  }
 
   /**
    *
@@ -37,7 +44,11 @@ export class LocationComponent {
         id: this.location.id,
         isDefault: true,
       })
-      .subscribe();
+      .subscribe({
+        complete: () => {
+          location.reload();
+        },
+      });
   }
 
   // 3) get weather for location

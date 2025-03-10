@@ -1,0 +1,48 @@
+.temp {
+  position: relative;
+  padding: 1rem 1.5rem;
+  height: 100%;
+}
+.temp-search_icon {
+  position: absolute;
+  right: 1.5rem;
+  top: 1rem;
+  padding: 0.8rem;
+  /* border: 1px solid #fff; */
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.178);
+}
+
+/* .temp_container {
+} */
+
+.temp-info {
+  /* padding-bottom: 1rem; */
+  border-bottom: 1px solid #ffffff1a;
+  margin-bottom: 1rem;
+}
+
+.temp-info h1 {
+  font-size: 2rem;
+}
+
+.temp-info h3 {
+  margin: 1rem 0;
+  font-weight: normal;
+}
+.temp-info img {
+  width: 100px;
+  height: 100px;
+}
+
+.temp-location {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.temp-location h4 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: normal;
+}
